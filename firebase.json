@@ -1,0 +1,11 @@
+{
+  "hosting": {
+    "site": "lexhacks-hackathon",
+    "public": "public",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ]
+  }
+}
