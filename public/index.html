@@ -4,8 +4,8 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>LexHacks Hackathon</title>
-    <link rel="stylesheet" href="/styles.css">
-    <script type="module" src="/app.js"></script>
+    <link rel="stylesheet" href="/styles.css?v=20260606-2">
+    <script type="module" src="/app.js?v=20260606-2"></script>
   </head>
   <body>
     <main class="page-shell">
@@ -46,30 +46,6 @@
 
           <button class="primary-button" type="submit">Create account</button>
         </form>
-
-        <section class="profile-panel" id="profile-panel" hidden>
-          <div>
-            <p class="eyebrow">Signed in</p>
-            <h2 id="profile-name">Profile</h2>
-          </div>
-
-          <dl class="profile-list">
-            <div>
-              <dt>Email</dt>
-              <dd id="profile-email"></dd>
-            </div>
-            <div>
-              <dt>User ID</dt>
-              <dd id="profile-uid"></dd>
-            </div>
-            <div>
-              <dt>Created</dt>
-              <dd id="profile-created"></dd>
-            </div>
-          </dl>
-
-          <button class="secondary-button" id="sign-out-button" type="button">Sign out</button>
-        </section>
 
         <p class="status-message" id="status-message" role="status" aria-live="polite"></p>
       </section>

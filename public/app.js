@@ -1,38 +1,16 @@
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import {
   createUserWithEmailAndPassword,
-  getAuth,
   onAuthStateChanged,
   signInWithEmailAndPassword,
-  signOut,
   updateProfile
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-
-const firebaseConfig = {
-  projectId: "lexhacks-hackathon",
-  appId: "1:681362460838:web:26147eac10451ae2136467",
-  storageBucket: "lexhacks-hackathon.firebasestorage.app",
-  apiKey: "AIzaSyDxdc9p0NqcFIRCUNrTg6HL6HImin_AK5s",
-  authDomain: "lexhacks-hackathon.firebaseapp.com",
-  messagingSenderId: "681362460838",
-  measurementId: "G-FRWRJ0XMZW"
-};
-
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
+import { auth } from "/firebase-config.js?v=20260606-2";
 
 const signInTab = document.querySelector("#show-sign-in");
 const signUpTab = document.querySelector("#show-sign-up");
 const signInForm = document.querySelector("#sign-in-form");
 const signUpForm = document.querySelector("#sign-up-form");
-const profilePanel = document.querySelector("#profile-panel");
 const statusMessage = document.querySelector("#status-message");
-const signOutButton = document.querySelector("#sign-out-button");
-
-const profileName = document.querySelector("#profile-name");
-const profileEmail = document.querySelector("#profile-email");
-const profileUid = document.querySelector("#profile-uid");
-const profileCreated = document.querySelector("#profile-created");
 
 function setStatus(message, isError = false) {
   statusMessage.textContent = message;
@@ -52,29 +30,8 @@ function showAuthForm(mode) {
   setStatus("");
 }
 
-function setSignedInState(user) {
-  const isSignedIn = Boolean(user);
-
-  signInForm.hidden = isSignedIn;
-  signUpForm.hidden = isSignedIn;
-  signInTab.hidden = isSignedIn;
-  signUpTab.hidden = isSignedIn;
-  profilePanel.hidden = !isSignedIn;
-
-  if (!user) {
-    profileName.textContent = "Profile";
-    profileEmail.textContent = "";
-    profileUid.textContent = "";
-    profileCreated.textContent = "";
-    return;
-  }
-
-  profileName.textContent = user.displayName || "Profile";
-  profileEmail.textContent = user.email || "";
-  profileUid.textContent = user.uid;
-  profileCreated.textContent = user.metadata.creationTime
-    ? new Date(user.metadata.creationTime).toLocaleString()
-    : "";
+function goToSuccessPage() {
+  window.location.assign("/success.html");
 }
 
 function authErrorMessage(error) {
@@ -103,7 +60,7 @@ signInForm.addEventListener("submit", async (event) => {
   try {
     await signInWithEmailAndPassword(auth, email, password);
     signInForm.reset();
-    setStatus("");
+    goToSuccessPage();
   } catch (error) {
     setStatus(authErrorMessage(error), true);
   }
@@ -121,20 +78,15 @@ signUpForm.addEventListener("submit", async (event) => {
   try {
     const credential = await createUserWithEmailAndPassword(auth, email, password);
     await updateProfile(credential.user, { displayName });
-    await credential.user.reload();
     signUpForm.reset();
-    setSignedInState(auth.currentUser);
-    setStatus("");
+    goToSuccessPage();
   } catch (error) {
     setStatus(authErrorMessage(error), true);
   }
 });
 
-signOutButton.addEventListener("click", async () => {
-  await signOut(auth);
-  showAuthForm("sign-in");
-});
-
 onAuthStateChanged(auth, (user) => {
-  setSignedInState(user);
+  if (user) {
+    goToSuccessPage();
+  }
 });

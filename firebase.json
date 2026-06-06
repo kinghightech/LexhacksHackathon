@@ -1,16 +1,46 @@
 {
+  "functions": {
+    "source": "functions",
+    "runtime": "python312",
+    "ignore": [
+      "venv",
+      ".venv",
+      "__pycache__",
+      "*.local"
+    ]
+  },
   "auth": {
     "providers": {
       "emailPassword": true
     }
   },
   "hosting": {
-    "site": "lexhacks-hackathon",
+    "site": "lexhacks26",
     "public": "public",
     "ignore": [
       "firebase.json",
       "**/.*",
       "**/node_modules/**"
+    ],
+    "headers": [
+      {
+        "source": "**/*.@(html|js|css)",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          }
+        ]
+      }
+    ],
+    "rewrites": [
+      {
+        "source": "/api/chat",
+        "function": {
+          "functionId": "chat",
+          "region": "us-central1"
+        }
+      }
     ]
   }
 }

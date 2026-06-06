@@ -1,7 +1,11 @@
 .firebase/
+.venv/
 node_modules/
 dist/
 build/
 .env
 .env.*
 !.env.example
+functions/.secret.local
+functions/venv/
+functions/__pycache__/

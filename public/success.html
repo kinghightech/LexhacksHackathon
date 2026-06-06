@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sign-in Successful | LexHacks Hackathon</title>
+    <link rel="stylesheet" href="/styles.css?v=20260606-2">
+    <script type="module" src="/success.js?v=20260606-2"></script>
+  </head>
+  <body>
+    <main class="chat-shell">
+      <section class="chat-panel" aria-labelledby="success-title">
+        <header class="chat-header">
+          <div>
+            <p class="eyebrow">LexHacks Hackathon</p>
+            <h1 id="success-title">Sign-in successful</h1>
+          </div>
+          <button class="secondary-button compact-button" id="sign-out-button" type="button">Sign out</button>
+        </header>
+
+        <div class="chat-messages" id="chat-messages" aria-live="polite"></div>
+
+        <form class="chat-form" id="chat-form">
+          <label class="sr-only" for="chat-input">Message</label>
+          <textarea id="chat-input" name="message" rows="3" placeholder="Message the AI"></textarea>
+
+          <div class="chat-actions">
+            <label class="file-button" for="image-input">Image</label>
+            <input id="image-input" name="image" type="file" accept="image/*">
+            <span class="file-name" id="file-name"></span>
+            <button class="primary-button compact-button" id="send-button" type="submit">Send</button>
+          </div>
+        </form>
+
+        <p class="status-message" id="chat-status" role="status" aria-live="polite"></p>
+      </section>
+    </main>
+  </body>
+</html>
